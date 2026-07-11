@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Services - BAM Chandler</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1A3D',
+                        ocean: '#E8651A',
+                        slate: {
+                            400: '#94a3b8',
+                            900: '#0f172a',
+                        },
+                        zinc: {
+                            300: '#d4d4d8',
+                            400: '#a1a1aa',
+                            500: '#71717a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        blob: "blob 10s infinite",
+                        'blob-fast': "blob 7s infinite",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": {
+                                transform: "translate(0px, 0px) scale(1)",
+                            },
+                            "33%": {
+                                transform: "translate(30px, -50px) scale(1.1)",
+                            },
+                            "66%": {
+                                transform: "translate(-20px, 20px) scale(0.9)",
+                            },
+                            "100%": {
+                                transform: "translate(0px, 0px) scale(1)",
+                            },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1A3D;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        /* Advanced Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-hover:hover {
+            background: rgba(15, 23, 42, 0.6);
+            border-top: 1px solid rgba(232, 101, 26, 0.4);
+            border-left: 1px solid rgba(232, 101, 26, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(232, 101, 26, 0.15);
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #ffffff, #d4d4d8, #a1a1aa);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-ocean selection:text-white">
+
+    <!-- Global Navbar -->
+    <header id="global-navbar" class="rounded-full mx-auto max-w-7xl mt-6 fixed top-0 left-4 right-4 lg:left-0 lg:right-0 z-[100] transition-all duration-300 bg-slate-900/80 backdrop-blur-lg border border-white/10 shadow-2xl py-4">
+        <div class="px-4 md:px-8 lg:px-16 flex justify-between items-center relative z-20">
+            <a href="index.html" class="font-heading text-2xl font-black tracking-tighter text-white hover:text-[#E8651A] transition-colors uppercase">
+                BAM CHANDLER
+            </a>
+            
+            <nav class="hidden md:flex gap-6 md:gap-6 md:gap-12 items-center">
+                <a href="index.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Home</a>
+                <a href="about.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">About</a>
+                <a href="services.html" class="text-[#E8651A] font-bold text-sm tracking-widest uppercase">Services</a>
+                <a href="port-clearance.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Clearance</a>
+                <a href="contact.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex gap-6 md:gap-6 md:gap-12 items-center">
+                <button class="btn-emergency bg-[#E8651A] text-white px-6 py-2 rounded-full font-heading font-black uppercase tracking-wider hover:bg-orange-600 transition-colors shadow-[0_0_20px_rgba(232,101,26,0.4)] text-sm">
+                    Emergency
+                </button>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-navy/80 backdrop-blur-sm hidden">
+        <div class="drawer-content fixed top-0 right-0 h-full w-full md:w-80 glass-card p-8 flex flex-col gap-6 md:gap-6 md:gap-12 transform translate-x-full transition-transform duration-300">
+            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                <span class="font-heading text-xl font-bold text-white text-gradient">MENU</span>
+                <button id="close-drawer-btn" class="text-zinc-400 hover:text-ocean transition-colors">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-lg font-medium">
+                <a href="index.html" class="text-zinc-300 hover:text-white transition-colors">Home</a>
+                <a href="about.html" class="text-zinc-300 hover:text-white transition-colors">About</a>
+                <a href="services.html" class="text-ocean font-bold">Services</a>
+                <a href="port-clearance.html" class="text-zinc-300 hover:text-white transition-colors">Port Clearance</a>
+                <a href="contact.html" class="text-zinc-300 hover:text-white transition-colors">Contact Us</a>
+            </nav>
+            <button class="btn-emergency mt-auto bg-ocean text-white px-6 py-4 rounded font-heading font-bold uppercase tracking-wider text-center shadow-[0_0_15px_rgba(232,101,26,0.6)] animate-pulse hover:bg-orange-600 transition-colors hover:animate-none">
+                Emergency Supply
+            </button>
+        </div>
+    </div>
+
+        <main class="flex-grow pt-10">
+        <!-- Hero Section -->
+        <section class="relative w-full flex flex-col justify-center min-h-[50vh] py-20 md:py-28 lg:py-32 overflow-hidden">
+            <!-- Full Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="assets/docks_transport_truck.jpg" alt="Services Hero" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="absolute inset-0 bg-navy/30 mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/40 to-transparent"></div>
+            </div>
+            
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col lg:flex-row">
+                <div class="w-full lg:w-[60%] lg:pr-16" data-aos="fade-up">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 border-l-2 border-[#E8651A] mb-8">
+                        <span class="font-heading text-sm uppercase tracking-widest text-zinc-300 font-bold">Services Overview</span>
+                    </div>
+                    
+                    <h1 class="font-heading text-3xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-tight mb-8">
+                        Operational <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#E8651A] to-orange-400">Capabilities.</span>
+                    </h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Column Service Grid -->
+        <section class="py-24 bg-slate-900 relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+                    <!-- Card 1 -->
+                    <a href="#service1" class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] glass-card bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl border border-white/10 group hover:border-[#E8651A] transform transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(232,101,26,0.2)] block" data-aos="fade-up" data-aos-delay="100">
+                        <span class="material-symbols-outlined text-[#E8651A] text-5xl mb-6 group-hover:scale-110 transition-transform">policy</span>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-4 group-hover:text-[#E8651A] transition-colors">Port Clearance</h3>
+                        <p class="text-zinc-400 font-light leading-relaxed">
+                            Expedited agency services and CIQ documentation exclusively for vessels calling at Batam.
+                        </p>
+                    </a>
+
+                    <!-- Card 2 -->
+                    <a href="#service2" class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] glass-card bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl border border-white/10 group hover:border-[#E8651A] transform transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(232,101,26,0.2)] block" data-aos="fade-up" data-aos-delay="200">
+                        <span class="material-symbols-outlined text-[#E8651A] text-5xl mb-6 group-hover:scale-110 transition-transform">local_shipping</span>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-4 group-hover:text-[#E8651A] transition-colors">Parts & Components</h3>
+                        <p class="text-zinc-400 font-light leading-relaxed">
+                            OEM spare parts sourcing utilizing Singapore’s global maritime hub for rapid cross-border delivery.
+                        </p>
+                    </a>
+                    
+                    <!-- Card 3 -->
+                    <a href="#service3" class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] glass-card bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl border border-white/10 group hover:border-[#E8651A] transform transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(232,101,26,0.2)] block" data-aos="fade-up" data-aos-delay="300">
+                        <span class="material-symbols-outlined text-[#E8651A] text-5xl mb-6 group-hover:scale-110 transition-transform">memory</span>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-4 group-hover:text-[#E8651A] transition-colors">Electronics and Instruments</h3>
+                        <p class="text-zinc-400 font-light leading-relaxed">
+                            Supplying critical marine navigation equipment, radar systems, sensors, and bridge electronics.
+                        </p>
+                    </a>
+
+                    <!-- Card 4 -->
+                    <a href="#service4" class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] glass-card bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl border border-white/10 group hover:border-[#E8651A] transform transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(232,101,26,0.2)] block" data-aos="fade-up" data-aos-delay="400">
+                        <span class="material-symbols-outlined text-[#E8651A] text-5xl mb-6 group-hover:scale-110 transition-transform">restaurant</span>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-4 group-hover:text-[#E8651A] transition-colors">Provisions & Supplies</h3>
+                        <p class="text-zinc-400 font-light leading-relaxed">
+                            Fresh, high-quality food, bonded stores, deck/engine consumables, and clean water to ensure crew welfare.
+                        </p>
+                    </a>
+
+                    <!-- Card 5 -->
+                    <a href="#service5" class="w-full md:w-[calc(50%-1.5rem)] lg:w-[calc(33.333%-1.5rem)] glass-card bg-slate-900/40 backdrop-blur-md p-10 rounded-2xl border border-white/10 group hover:border-[#E8651A] transform transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(232,101,26,0.2)] block" data-aos="fade-up" data-aos-delay="500">
+                        <span class="material-symbols-outlined text-[#E8651A] text-5xl mb-6 group-hover:scale-110 transition-transform">precision_manufacturing</span>
+                        <h3 class="font-heading text-2xl font-bold text-white mb-4 group-hover:text-[#E8651A] transition-colors">Engineering</h3>
+                        <p class="text-zinc-400 font-light leading-relaxed">
+                            Precision marine components and custom fabrication sourced from advanced manufacturing hubs.
+                        </p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Dive Sections -->
+                <!-- Service 1 (Image Left, Text Right) -->
+        <section id="service1" class="py-24 bg-navy relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
+                    <div class="w-full lg:w-1/2 hidden lg:block" data-aos="fade-right">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/batam_port_clearance.jpg" alt="Port Clearance" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8651A]/10 border border-[#E8651A]/30 rounded text-[#E8651A] font-mono text-xs font-bold tracking-widest">
+                            SERVICE 01
+                        </div>
+                        <div class="block lg:hidden w-full">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/batam_port_clearance.jpg" alt="Port Clearance" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        </div>
+                        <h2 class="font-heading text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                            Batam Port Clearance & <span class="text-[#E8651A]">Agency Services</span>
+                        </h2>
+                        <p class="text-base md:text-lg lg:text-xl text-zinc-400 leading-relaxed font-light mt-6">
+                            Navigating local maritime regulations requires precision and deep regional authority relationships. We provide expedited port clearance services exclusively for vessels calling at Batam. Our dedicated agency team handles all CIQ (Customs, Immigration, Quarantine) documentation, Harbor Master coordination, pilotage, and anchorage arrangements. By streamlining the bureaucratic pipeline, we ensure your vessel achieves the fastest possible turnaround, entirely mitigating unnecessary demurrage and schedule disruptions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 2 (Text Left, Image Right) -->
+        <section id="service2" class="py-24 bg-slate-900 relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="flex flex-col lg:flex-row-reverse gap-8 md:gap-16 items-center">
+                    <div class="w-full lg:w-1/2 hidden lg:block" data-aos="fade-left">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/heavy_marine_valves.jpg" alt="OEM Spare Parts" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-right">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8651A]/10 border border-[#E8651A]/30 rounded text-[#E8651A] font-mono text-xs font-bold tracking-widest">
+                            SERVICE 02
+                        </div>
+                        <div class="block lg:hidden w-full">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/heavy_marine_valves.jpg" alt="OEM Spare Parts" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        </div>
+                        <h2 class="font-heading text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                            Parts & Components <br/> <span class="text-zinc-500 text-2xl block mt-2">(Singapore to Batam)</span>
+                        </h2>
+                        <p class="text-base md:text-lg lg:text-xl text-zinc-400 leading-relaxed font-light mt-6">
+                            When critical systems fail, wait times are not an option. We leverage Singapore’s status as the global maritime hub to source and secure OEM ship spare parts instantly. Our cross-border logistics network is purpose-built to move heavy marine engine spares, deck machinery, and vital electrical systems from Singapore directly to your vessel in Batam. We handle all complex import/export customs brokering, ensuring seamless, same-day or next-day last-mile delivery to your deck.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 3 (Image Left, Text Right) -->
+        <section id="service3" class="py-24 bg-navy relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
+                    <div class="w-full lg:w-1/2 hidden lg:block" data-aos="fade-right">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/marine_electronics.jpg" alt="Marine Electronics" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8651A]/10 border border-[#E8651A]/30 rounded text-[#E8651A] font-mono text-xs font-bold tracking-widest">
+                            SERVICE 03
+                        </div>
+                        <div class="block lg:hidden w-full">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/marine_electronics.jpg" alt="Marine Electronics" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        </div>
+                        <h2 class="font-heading text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                            Procure Electronics and <span class="text-[#E8651A]">Instruments</span>
+                        </h2>
+                        <p class="text-zinc-400 text-lg font-light tracking-wide leading-relaxed">
+                            Supplying critical marine navigation equipment, radar systems, sensors, and bridge electronics to keep vessels technologically compliant.
+                        </p>
+                        <p class="text-zinc-400 text-lg font-light tracking-wide leading-relaxed">
+                            Our established supply chain ensures rapid provisioning of sensitive navigational tools. From high-tech radar arrays and sonar sensors to standard electronic bridge replacements, we source and deliver immediately so your vessel's command node remains fully operational and safe.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 4 (Text Left, Image Right) -->
+        <section id="service4" class="py-24 bg-slate-900 relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="flex flex-col lg:flex-row-reverse gap-8 md:gap-16 items-center">
+                    <div class="w-full lg:w-1/2 hidden lg:block" data-aos="fade-left">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/crew_welfare_meal.jpg" alt="Crew Welfare Provisions" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        <div class="mt-8 glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/logistics_loading_provisions.jpg" alt="Loading Provisions" class="w-full h-[200px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-right">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8651A]/10 border border-[#E8651A]/30 rounded text-[#E8651A] font-mono text-xs font-bold tracking-widest">
+                            SERVICE 04
+                        </div>
+                        <div class="block lg:hidden w-full">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/crew_welfare_meal.jpg" alt="Crew Welfare Provisions" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        <div class="mt-8 glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/logistics_loading_provisions.jpg" alt="Loading Provisions" class="w-full h-[200px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        </div>
+                        <h2 class="font-heading text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                            Procure Provisions & <span class="text-[#E8651A]">Supplies</span>
+                        </h2>
+                        <p class="text-zinc-400 text-lg font-light tracking-wide leading-relaxed">
+                            Fresh, high-quality food, bonded stores, deck/engine consumables, and clean water to ensure crew welfare and operational endurance.
+                        </p>
+                        <p class="text-zinc-400 text-lg font-light tracking-wide leading-relaxed">
+                            A highly functioning crew is the backbone of any maritime operation. We provide rapid logistics loading of top-tier provisions directly to your vessel. Utilizing our tri-country logistics network, we source the freshest ingredients, essential bonded stores, and heavy-duty deck consumables, ensuring your crew is fully supported for extended deep-sea voyages.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service 5 (Image Left, Text Right) -->
+        <section id="service5" class="py-24 bg-navy relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
+                    <div class="w-full lg:w-1/2 hidden lg:block" data-aos="fade-right">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/cnc_machining_close.jpg" alt="Precision Components" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#E8651A]/10 border border-[#E8651A]/30 rounded text-[#E8651A] font-mono text-xs font-bold tracking-widest">
+                            SERVICE 05
+                        </div>
+                        <div class="block lg:hidden w-full">
+                        <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-[0_30px_80px_rgba(0,0,0,0.6)] border border-[#E8651A]/30">
+                            <img src="assets/cnc_machining_close.jpg" alt="Precision Components" class="w-full h-[400px] object-cover rounded-[22px] hover:scale-105 transition-transform duration-700" />
+                        </div>
+                        </div>
+                        <h2 class="font-heading text-3xl md:text-4xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                            Engineering <br/> <span class="text-[#E8651A]">& Custom Parts</span>
+                        </h2>
+                        <p class="text-base md:text-lg lg:text-xl text-zinc-400 leading-relaxed font-light mt-6">
+                            Beyond standard off-the-shelf spares, we supply high-tolerance, marine-grade components engineered and sourced directly from advanced manufacturing hubs in Singapore. Whether you require specialized pump and valve overhauls, high-tensile steel structural components, or precision CNC-machined replacements for obsolete systems, our Singaporean engineering pipeline guarantees that your vessel receives components built to exact class specifications and uncompromising quality standards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-24 bg-navy relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="text-center mb-16" data-aos="fade-up">
+                    <h2 class="font-heading text-3xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-4">Frequently Asked <span class="text-ocean">Questions</span></h2>
+                    <p class="text-zinc-400 font-light text-lg">Addressing common fleet manager concerns.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12">
+                    <div class="glass-card p-8 rounded-xl border border-white/10" data-aos="fade-up">
+                        <h4 class="font-heading text-xl font-bold text-white mb-3">How fast can you clear a vessel in Batam?</h4>
+                        <p class="text-zinc-400 font-light leading-relaxed">Our dedicated CIQ liaison officers can coordinate immediate port clearance within 4 hours, ensuring zero anchorage delays for urgent supply drops.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl border border-white/10" data-aos="fade-up" data-aos-delay="100">
+                        <h4 class="font-heading text-xl font-bold text-white mb-3">Do you handle custom brokering for Singapore spares?</h4>
+                        <p class="text-zinc-400 font-light leading-relaxed">Yes. We manage the entire cross-border bureaucratic pipeline. Spare parts sourced in Singapore are cleared via our bonded channels straight to your vessel in Batam.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl border border-white/10" data-aos="fade-up" data-aos-delay="200">
+                        <h4 class="font-heading text-xl font-bold text-white mb-3">Can you fabricate obsolete parts?</h4>
+                        <p class="text-zinc-400 font-light leading-relaxed">Absolutely. We partner with advanced high-tolerance CNC machining hubs in Singapore to reverse-engineer and manufacture components no longer available on the open market.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl border border-white/10" data-aos="fade-up" data-aos-delay="300">
+                        <h4 class="font-heading text-xl font-bold text-white mb-3">What are your support hours?</h4>
+                        <p class="text-zinc-400 font-light leading-relaxed">Maritime operations never sleep. We operate a 24/7 AOH (After Office Hours) logistics desk capable of initiating emergency supply protocols at any time of day.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-900 border-t border-white/10 pt-20 pb-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 mb-16">
+            <div class="md:col-span-4 lg:col-span-5">
+                <a href="index.html" class="font-heading text-2xl font-bold tracking-wider text-gradient mb-6 inline-block">
+                    BAM CHANDLER
+                </a>
+                <p class="text-zinc-400 leading-relaxed max-w-sm">
+                    The premium maritime logistics platform. Precision engineering, specialized spares, and rapid clearance for operations across Batam, Singapore, and Malaysia.
+                </p>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-3">
+                <h4 class="font-heading text-sm text-white font-bold uppercase tracking-widest mb-6 drop-shadow-md">Navigation</h4>
+                <div class="flex flex-col gap-6 md:gap-6 md:gap-12">
+                    <a href="index.html" class="text-zinc-400 hover:text-ocean transition-colors">Home</a>
+                    <a href="about.html" class="text-zinc-400 hover:text-ocean transition-colors">About Us</a>
+                    <a href="services.html" class="text-zinc-400 hover:text-ocean transition-colors">Services</a>
+                    <a href="port-clearance.html" class="text-zinc-400 hover:text-ocean transition-colors">Port Clearance</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-4">
+                <h4 class="font-heading text-sm text-white font-bold uppercase tracking-widest mb-6 drop-shadow-md">Operations Desk</h4>
+                <div class="flex flex-col gap-6 md:gap-6 md:gap-12">
+                    <a href="tel:+6580000000" class="text-zinc-400 hover:text-ocean transition-colors flex items-center gap-3">
+                        <span class="material-symbols-outlined text-lg text-ocean drop-shadow-[0_0_5px_rgba(232,101,26,0.8)]">call</span> <span class="font-mono text-white">+65 8000 0000</span>
+                    </a>
+                    <a href="mailto:ops@bamchandler.com" class="text-zinc-400 hover:text-ocean transition-colors flex items-center gap-3">
+                        <span class="material-symbols-outlined text-lg text-ocean drop-shadow-[0_0_5px_rgba(232,101,26,0.8)]">mail</span> ops@bamchandler.com
+                    </a>
+                    <div class="mt-6">
+                        <a href="contact.html" class="inline-block glass-card glass-hover text-white px-6 py-3 rounded font-heading font-bold text-sm uppercase tracking-wider transition-colors">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-6 md:gap-12">
+            <p class="text-zinc-500 text-sm">© 2024 BAM Chandler Logistics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals (Quote & Emergency) -->
+    <!-- Quote Modal -->
+    <div id="quote-modal" class="fixed inset-0 z-[70] flex items-center justify-center bg-navy/80 backdrop-blur-md hidden p-4">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-8 shadow-2xl relative border border-white/20">
+            <button class="absolute top-6 right-6 text-zinc-400 hover:text-ocean transition-colors close-modal-btn">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+            <h3 class="font-heading text-2xl font-bold text-gradient mb-2">Request Technical Quote</h3>
+            <p class="text-zinc-400 text-sm mb-6">Provide technical specs for fabrication, spares, or clearance operations.</p>
+            
+            <form id="quote-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Vessel Details</label>
+                    <input required type="text" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-ocean transition-colors" placeholder="Vessel Name / IMO">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Requirements</label>
+                    <textarea required rows="4" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-ocean transition-colors" placeholder="Describe the required components or services..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-ocean text-white font-heading font-bold py-4 rounded-lg uppercase tracking-wider hover:bg-orange-600 transition-colors mt-4 shadow-[0_0_20px_rgba(232,101,26,0.4)]">
+                    Submit RFQ
+                </button>
+            </form>
+            
+            <div id="quote-success" class="hidden text-center py-8">
+                <span class="material-symbols-outlined text-green-400 text-6xl mb-4 drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]">check_circle</span>
+                <h4 class="font-heading text-xl font-bold text-white mb-2">RFQ Logged</h4>
+                <p class="text-zinc-400 text-sm mb-6">Our procurement desk will contact you shortly.</p>
+                <button class="close-modal-btn bg-slate-800 border border-white/10 text-white px-8 py-3 rounded-lg font-heading font-bold uppercase tracking-wider hover:bg-slate-700 transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div id="emergency-modal" class="fixed inset-0 z-[70] flex items-center justify-center bg-navy/95 backdrop-blur-lg hidden p-4">
+        <div class="glass-card border border-red-500/50 w-full max-w-lg rounded-3xl p-8 shadow-[0_0_50px_rgba(220,38,38,0.2)] relative">
+            <button class="absolute top-6 right-6 text-zinc-400 hover:text-red-500 transition-colors close-modal-btn">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+            <div class="flex items-center gap-3 border-b border-white/10 pb-4 mb-6">
+                <span class="material-symbols-outlined text-red-500 text-3xl animate-pulse drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]">warning</span>
+                <div>
+                    <h3 class="font-heading text-xl font-bold text-red-500 uppercase tracking-wider drop-shadow-md">Emergency Protocol</h3>
+                </div>
+            </div>
+            
+            <form id="emergency-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">IMO Number / Vessel</label>
+                    <input required type="text" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-red-500 transition-colors" placeholder="e.g. IMO 9238472">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Duty Officer Contact</label>
+                    <input required type="tel" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-red-500 transition-colors" placeholder="+65...">
+                </div>
+                <button type="submit" class="w-full bg-red-600 text-white font-heading font-bold py-4 rounded-lg uppercase tracking-wider hover:bg-red-700 transition-colors mt-6 shadow-[0_0_25px_rgba(220,38,38,0.6)] hover:shadow-[0_0_35px_rgba(220,38,38,0.8)]">
+                    Initiate Rapid Response
+                </button>
+            </form>
+            
+            <div id="emergency-success" class="hidden text-center py-8">
+                <span class="material-symbols-outlined text-red-500 text-6xl animate-pulse mb-4 drop-shadow-[0_0_20px_rgba(220,38,38,0.8)]">emergency_home</span>
+                <h4 class="font-heading text-xl font-bold text-red-500 uppercase tracking-wider mb-4 drop-shadow-md">Response Activated</h4>
+                <p class="text-zinc-300 text-sm mb-8">An emergency tech is dialing <span id="emergency-phone-display" class="font-mono text-ocean font-bold drop-shadow-[0_0_5px_rgba(232,101,26,0.8)]"></span> immediately.</p>
+                <button class="close-modal-btn glass-card glass-hover text-white px-8 py-3 rounded-lg font-heading font-bold uppercase tracking-wider transition-colors">Stand By</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

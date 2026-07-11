@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Port Clearance - BAM Chandler</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1A3D',
+                        ocean: '#E8651A',
+                        slate: {
+                            400: '#94a3b8',
+                            900: '#0f172a',
+                        },
+                        zinc: {
+                            300: '#d4d4d8',
+                            400: '#a1a1aa',
+                            500: '#71717a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        blob: "blob 10s infinite",
+                        'blob-fast': "blob 7s infinite",
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": {
+                                transform: "translate(0px, 0px) scale(1)",
+                            },
+                            "33%": {
+                                transform: "translate(30px, -50px) scale(1.1)",
+                            },
+                            "66%": {
+                                transform: "translate(-20px, 20px) scale(0.9)",
+                            },
+                            "100%": {
+                                transform: "translate(0px, 0px) scale(1)",
+                            },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1A3D;
+            color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+        /* Advanced Glassmorphism */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-hover:hover {
+            background: rgba(15, 23, 42, 0.6);
+            border-top: 1px solid rgba(232, 101, 26, 0.4);
+            border-left: 1px solid rgba(232, 101, 26, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(232, 101, 26, 0.15);
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #ffffff, #d4d4d8, #a1a1aa);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-ocean selection:text-white">
+
+    <!-- Global Navbar -->
+    <header id="global-navbar" class="rounded-full mx-auto max-w-7xl mt-6 fixed top-0 left-4 right-4 lg:left-0 lg:right-0 z-[100] transition-all duration-300 bg-slate-900/80 backdrop-blur-lg border border-white/10 shadow-2xl py-4">
+        <div class="px-4 md:px-8 lg:px-16 flex justify-between items-center relative z-20">
+            <a href="index.html" class="font-heading text-2xl font-black tracking-tighter text-white hover:text-[#E8651A] transition-colors uppercase">
+                BAM CHANDLER
+            </a>
+            
+            <nav class="hidden md:flex gap-6 md:gap-6 md:gap-12 items-center">
+                <a href="index.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Home</a>
+                <a href="about.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">About</a>
+                <a href="services.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Services</a>
+                <a href="port-clearance.html" class="text-[#E8651A] font-bold text-sm tracking-widest uppercase">Clearance</a>
+                <a href="contact.html" class="text-zinc-400 hover:text-white transition-colors font-bold text-sm tracking-widest uppercase">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex gap-6 md:gap-6 md:gap-12 items-center">
+                <button class="btn-emergency bg-[#E8651A] text-white px-6 py-2 rounded-full font-heading font-black uppercase tracking-wider hover:bg-orange-600 transition-colors shadow-[0_0_20px_rgba(232,101,26,0.4)] text-sm">
+                    Emergency
+                </button>
+            </div>
+
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-[60] bg-navy/80 backdrop-blur-sm hidden">
+        <div class="drawer-content fixed top-0 right-0 h-full w-full md:w-80 glass-card p-8 flex flex-col gap-6 md:gap-6 md:gap-12 transform translate-x-full transition-transform duration-300">
+            <div class="flex justify-between items-center border-b border-white/10 pb-4">
+                <span class="font-heading text-xl font-bold text-white text-gradient">MENU</span>
+                <button id="close-drawer-btn" class="text-zinc-400 hover:text-ocean transition-colors">
+                    <span class="material-symbols-outlined text-3xl">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-lg font-medium">
+                <a href="index.html" class="text-zinc-300 hover:text-white transition-colors">Home</a>
+                <a href="about.html" class="text-zinc-300 hover:text-white transition-colors">About</a>
+                <a href="services.html" class="text-zinc-300 hover:text-white transition-colors">Services</a>
+                <a href="port-clearance.html" class="text-ocean font-bold">Port Clearance</a>
+                <a href="contact.html" class="text-zinc-300 hover:text-white transition-colors">Contact Us</a>
+            </nav>
+            <button class="btn-emergency mt-auto bg-ocean text-white px-6 py-4 rounded font-heading font-bold uppercase tracking-wider text-center shadow-[0_0_15px_rgba(232,101,26,0.6)] animate-pulse hover:bg-orange-600 transition-colors hover:animate-none">
+                Emergency Supply
+            </button>
+        </div>
+    </div>
+
+    <main class="flex-grow pt-10">
+        <!-- Hero Section -->
+        <section class="relative w-full flex flex-col justify-center min-h-[50vh] py-20 md:py-28 lg:py-32 overflow-hidden">
+            <!-- Full Background Image -->
+            <div class="absolute inset-0 z-0">
+                <img src="assets/maritime_logistics_map.jpg" alt="Clearance Map" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="absolute inset-0 bg-navy/70 mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent"></div>
+            </div>
+                
+            <div class="hidden lg:block absolute bottom-32 right-0 z-20 glass-card p-6 rounded-l-2xl border-t-2 border-l border-[#E8651A]/30 shadow-2xl" data-aos="fade-left" data-aos-delay="400">
+                <span class="block font-heading text-5xl font-black text-white tracking-tight">24/7</span>
+                <span class="block font-heading text-xs uppercase tracking-widest text-[#E8651A] font-bold mt-1">Harbor Master Liaison</span>
+            </div>
+
+            <div class="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col lg:flex-row">
+                <!-- 60% Left Content -->
+                <div class="w-full lg:w-[60%] lg:pr-16" data-aos="fade-up">
+                    <div class="inline-flex items-center gap-3 px-4 py-2 border-l-2 border-[#E8651A] mb-12">
+                        <span class="font-heading text-sm uppercase tracking-widest text-zinc-300 font-bold">Authority Pass</span>
+                    </div>
+                    
+                    <h1 class="font-heading text-3xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-tight mb-8">
+                        Expedited <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#E8651A] to-orange-400">Port Clearance</span> <br/>
+                        Operations.
+                    </h1>
+                    
+                    <p class="text-base md:text-lg lg:text-xl text-zinc-400 mb-12 max-w-2xl mt-4 md:mt-6 font-light tracking-wide leading-relaxed">
+                        We execute aggressive liaison protocols with Customs, Immigration, and Port Authorities in Batam. By managing the exact documentation required, we eliminate bureaucratic delays.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-6 md:gap-6 md:gap-12 mt-8">
+                        <button class="bg-[#E8651A] text-white px-10 py-5 font-heading font-black uppercase tracking-wider hover:bg-orange-600 transition-all duration-500 hover:-translate-y-2 shadow-[0_10px_40px_rgba(232,101,26,0.3)]">
+                            Initiate Protocol
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Step-by-Step CIQ Protocol Timeline -->
+        <section class="py-32 bg-slate-900 relative z-10 border-y border-white/5 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                <div class="text-center mb-20" data-aos="fade-up">
+                    <span class="font-mono text-[#E8651A] font-bold tracking-widest text-sm mb-4 block">THE PROTOCOL</span>
+                    <h2 class="font-heading text-3xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                        Step-by-Step <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#E8651A] to-orange-400">CIQ Clearance.</span>
+                    </h2>
+                </div>
+                
+                <div class="relative max-w-4xl mx-auto">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-[28px] md:left-1/2 top-0 bottom-0 w-0.5 bg-[#E8651A]/20 transform md:-translate-x-1/2"></div>
+                    
+                    <!-- Step 1 -->
+                    <div class="relative flex flex-col md:flex-row justify-between items-center w-full mb-16" data-aos="fade-up">
+                        <div class="hidden md:block w-[45%] text-right pr-12">
+                            <h3 class="font-heading text-2xl font-bold text-white uppercase tracking-wider mb-2">Pre-Arrival Processing</h3>
+                            <p class="text-zinc-400 font-light text-sm">Documentation submitted to Batam authorities 48 hours prior to vessel entering the sector.</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-14 h-14 bg-navy border-4 border-[#E8651A] rounded-full transform md:-translate-x-1/2 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(232,101,26,0.5)]">
+                            <span class="font-mono text-white font-bold">01</span>
+                        </div>
+                        <div class="w-full md:w-[45%] pl-20 md:pl-12">
+                            <div class="md:hidden mb-2">
+                                <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider">Pre-Arrival Processing</h3>
+                            </div>
+                            <div class="glass-card p-6 rounded-xl border border-white/5 border-l-2 border-l-[#E8651A]">
+                                <ul class="text-zinc-400 font-light text-sm space-y-2">
+                                    <li>• Crew list and port of call history transmitted.</li>
+                                    <li>• Cargo manifest pre-cleared with local customs.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative flex flex-col md:flex-row justify-between items-center w-full mb-16" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-full md:w-[45%] pl-20 md:pr-12 md:pl-0 md:text-right order-2 md:order-1">
+                            <div class="md:hidden mb-2">
+                                <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider">Harbor Master Liaison</h3>
+                            </div>
+                            <div class="glass-card p-6 rounded-xl border border-white/5 border-r-2 border-r-[#E8651A]">
+                                <ul class="text-zinc-400 font-light text-sm space-y-2">
+                                    <li>• Immediate anchorage slot secured.</li>
+                                    <li>• Pilotage schedule confirmed without delay.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-14 h-14 bg-navy border-4 border-[#E8651A] rounded-full transform md:-translate-x-1/2 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(232,101,26,0.5)] order-1 md:order-2">
+                            <span class="font-mono text-white font-bold">02</span>
+                        </div>
+                        <div class="hidden md:block w-[45%] pl-12 order-3">
+                            <h3 class="font-heading text-2xl font-bold text-white uppercase tracking-wider mb-2">Harbor Master Liaison</h3>
+                            <p class="text-zinc-400 font-light text-sm">Direct coordination with Batam port control to prevent drifting or unnecessary holding patterns.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative flex flex-col md:flex-row justify-between items-center w-full" data-aos="fade-up" data-aos-delay="200">
+                        <div class="hidden md:block w-[45%] text-right pr-12">
+                            <h3 class="font-heading text-2xl font-bold text-white uppercase tracking-wider mb-2">Rapid CIQ Clearance</h3>
+                            <p class="text-zinc-400 font-light text-sm">Customs, Immigration, and Quarantine officers brought directly to ship-side via dedicated launch.</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-14 h-14 bg-navy border-4 border-[#E8651A] rounded-full transform md:-translate-x-1/2 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(232,101,26,0.5)]">
+                            <span class="font-mono text-white font-bold">03</span>
+                        </div>
+                        <div class="w-full md:w-[45%] pl-20 md:pl-12">
+                            <div class="md:hidden mb-2">
+                                <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider">Rapid CIQ Clearance</h3>
+                            </div>
+                            <div class="glass-card p-6 rounded-xl border border-white/5 border-l-2 border-l-[#E8651A]">
+                                <ul class="text-zinc-400 font-light text-sm space-y-2">
+                                    <li>• In-person clearance executed onboard.</li>
+                                    <li>• Immediate operational greenlight granted.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demurrage Mitigation Financial Block -->
+        <section class="py-32 w-full bg-navy relative z-10 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col lg:flex-row items-center gap-8 md:gap-16">
+                <div class="w-full lg:w-[50%]" data-aos="fade-right">
+                    <div class="glass-card p-12 rounded-2xl border border-red-500/30 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-32 h-32 bg-red-500/10 rounded-full blur-[40px]"></div>
+                        <span class="material-symbols-outlined text-5xl text-red-500 mb-6 drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]">trending_down</span>
+                        <h3 class="font-heading text-3xl font-black text-white uppercase tracking-tight mb-4">The Cost of Friction</h3>
+                        <p class="text-zinc-400 font-light leading-relaxed mb-6">
+                            Standard clearance in congested regional hubs can take 24-48 hours. For a modern VLCC or Container vessel, this translates to tens of thousands of dollars in daily demurrage and off-hire losses.
+                        </p>
+                        <div class="border-t border-white/10 pt-6 mt-6">
+                            <p class="text-sm text-zinc-500 font-mono">BAM CHANDLER APPROACH</p>
+                            <p class="text-white font-bold mt-2 text-lg">We turn clearance from a financial liability into a competitive advantage.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-[50%]" data-aos="fade-left">
+                    <span class="font-mono text-[#E8651A] font-bold tracking-widest text-sm mb-4 block">FINANCIAL IMPACT</span>
+                    <h2 class="font-heading text-3xl md:text-5xl font-black text-white uppercase tracking-tight leading-[1.1] mb-6">
+                        Demurrage <br/> <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-300 to-zinc-500">Mitigation.</span>
+                    </h2>
+                    <p class="text-zinc-400 text-lg font-light tracking-wide leading-relaxed mb-6">
+                        Speed is a direct cost-saving measure. By routing clearance and supply operations through Batam, Fleet Managers bypass the severe congestion of the Singapore strait's primary anchorage areas.
+                    </p>
+                    <p class="text-zinc-400 text-lg font-light tracking-wide leading-relaxed">
+                        Our expedited protocol ensures your vessel is cleared, supplied, and back underway within hours, actively preserving your profit margins and maintaining tight voyage schedules.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Release CTA -->
+        <section class="py-32 relative overflow-hidden border-t border-white/5 bg-navy">
+            <div class="absolute inset-0 z-0 bg-fixed bg-cover bg-center" style="background-image: url('assets/cnc_machining_close.jpg'); opacity: 0.15;"></div>
+            <div class="absolute inset-0 z-0">
+                <div class="absolute inset-0 bg-gradient-to-b from-navy via-navy/80 to-navy"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-96 bg-red-600 rounded-full mix-blend-screen filter blur-[250px] opacity-20 animate-blob"></div>
+            </div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto text-center px-6 glass-card rounded-3xl p-12 md:p-16 border border-white/20 shadow-2xl" data-aos="zoom-in">
+                <span class="font-heading text-sm text-red-500 uppercase tracking-[0.2em] block mb-4 drop-shadow-md">Emergency Processing</span>
+                <h2 class="font-heading text-5xl font-black text-white uppercase tracking-tight leading-[1.1] mb-8">
+                    Detained by customs <br/><span class="text-red-500">or documentation?</span>
+                </h2>
+                <p class="text-xl text-zinc-300 mb-10 font-light tracking-wide leading-relaxed">
+                    Contact our clearance liaison immediately. We will assume control of the documentation matrix and execute a rapid vessel release protocol.
+                </p>
+                <div class="flex justify-center gap-6">
+                    <button class="btn-emergency bg-red-600 text-white px-10 py-5 rounded font-heading font-black uppercase tracking-wider hover:bg-red-700 transition-all duration-300 shadow-[0_10px_30px_rgba(220,38,38,0.4)] hover:-translate-y-2">
+                        Emergency Contact
+                    </button>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Compliance & Safety -->
+        <section class="py-24 bg-slate-900 relative z-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col lg:flex-row items-center gap-6 md:gap-12">
+                <div class="w-full lg:w-1/2" data-aos="fade-right">
+                    <div class="glass-card p-1 rounded-3xl overflow-hidden shadow-2xl border border-ocean/30">
+                        <img src="assets/night_port_operations.jpg" alt="Compliance and Safety" class="w-full h-full object-cover min-h-[400px]" />
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 space-y-6" data-aos="fade-left">
+                    <span class="font-mono text-ocean font-bold tracking-widest text-sm mb-2 block">REGULATORY STANDARDS</span>
+                    <h2 class="font-heading text-3xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.1]">
+                        Compliance <span class="text-ocean">& Safety</span>
+                    </h2>
+                    <p class="text-zinc-400 leading-relaxed font-light text-base md:text-lg">
+                        Executing rapid port clearance requires absolute adherence to maritime law. We operate in strict compliance with both Indonesian local regulations and international shipping standards (ISPS Code). 
+                    </p>
+                    <p class="text-zinc-400 leading-relaxed font-light text-base md:text-lg">
+                        Our liaison teams maintain transparent, audited relationships with the Batam Harbor Master and Customs authorities. This rigorous compliance framework ensures your vessel is never detained for administrative errors or documentation failures, guaranteeing safe and lawful passage.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-900 border-t border-white/10 pt-20 pb-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 mb-16">
+            <div class="md:col-span-4 lg:col-span-5">
+                <a href="index.html" class="font-heading text-2xl font-bold tracking-wider text-gradient mb-6 inline-block">
+                    BAM CHANDLER
+                </a>
+                <p class="text-zinc-400 leading-relaxed max-w-sm">
+                    The premium maritime logistics platform. Precision engineering, specialized spares, and rapid clearance for operations across Batam, Singapore, and Malaysia.
+                </p>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-3">
+                <h4 class="font-heading text-sm text-white font-bold uppercase tracking-widest mb-6 drop-shadow-md">Navigation</h4>
+                <div class="flex flex-col gap-6 md:gap-6 md:gap-12">
+                    <a href="index.html" class="text-zinc-400 hover:text-ocean transition-colors">Home</a>
+                    <a href="about.html" class="text-zinc-400 hover:text-ocean transition-colors">About Us</a>
+                    <a href="services.html" class="text-zinc-400 hover:text-ocean transition-colors">Services</a>
+                    <a href="port-clearance.html" class="text-zinc-400 hover:text-ocean transition-colors">Port Clearance</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 lg:col-span-4">
+                <h4 class="font-heading text-sm text-white font-bold uppercase tracking-widest mb-6 drop-shadow-md">Operations Desk</h4>
+                <div class="flex flex-col gap-6 md:gap-6 md:gap-12">
+                    <a href="tel:+6580000000" class="text-zinc-400 hover:text-ocean transition-colors flex items-center gap-3">
+                        <span class="material-symbols-outlined text-lg text-ocean drop-shadow-[0_0_5px_rgba(232,101,26,0.8)]">call</span> <span class="font-mono text-white">+65 8000 0000</span>
+                    </a>
+                    <a href="mailto:ops@bamchandler.com" class="text-zinc-400 hover:text-ocean transition-colors flex items-center gap-3">
+                        <span class="material-symbols-outlined text-lg text-ocean drop-shadow-[0_0_5px_rgba(232,101,26,0.8)]">mail</span> ops@bamchandler.com
+                    </a>
+                    <div class="mt-6">
+                        <a href="contact.html" class="inline-block glass-card glass-hover text-white px-6 py-3 rounded font-heading font-bold text-sm uppercase tracking-wider transition-colors">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-6 md:gap-12">
+            <p class="text-zinc-500 text-sm">© 2024 BAM Chandler Logistics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals (Quote & Emergency) -->
+    <!-- Quote Modal -->
+    <div id="quote-modal" class="fixed inset-0 z-[70] flex items-center justify-center bg-navy/80 backdrop-blur-md hidden p-4">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-8 shadow-2xl relative border border-white/20">
+            <button class="absolute top-6 right-6 text-zinc-400 hover:text-ocean transition-colors close-modal-btn">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+            <h3 class="font-heading text-2xl font-bold text-gradient mb-2">Request Technical Quote</h3>
+            <p class="text-zinc-400 text-sm mb-6">Provide technical specs for fabrication, spares, or clearance operations.</p>
+            
+            <form id="quote-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Vessel Details</label>
+                    <input required type="text" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-ocean transition-colors" placeholder="Vessel Name / IMO">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Requirements</label>
+                    <textarea required rows="4" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-ocean transition-colors" placeholder="Describe the required components or services..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-ocean text-white font-heading font-bold py-4 rounded-lg uppercase tracking-wider hover:bg-orange-600 transition-colors mt-4 shadow-[0_0_20px_rgba(232,101,26,0.4)]">
+                    Submit RFQ
+                </button>
+            </form>
+            
+            <div id="quote-success" class="hidden text-center py-8">
+                <span class="material-symbols-outlined text-green-400 text-6xl mb-4 drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]">check_circle</span>
+                <h4 class="font-heading text-xl font-bold text-white mb-2">RFQ Logged</h4>
+                <p class="text-zinc-400 text-sm mb-6">Our procurement desk will contact you shortly.</p>
+                <button class="close-modal-btn bg-slate-800 border border-white/10 text-white px-8 py-3 rounded-lg font-heading font-bold uppercase tracking-wider hover:bg-slate-700 transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div id="emergency-modal" class="fixed inset-0 z-[70] flex items-center justify-center bg-navy/95 backdrop-blur-lg hidden p-4">
+        <div class="glass-card border border-red-500/50 w-full max-w-lg rounded-3xl p-8 shadow-[0_0_50px_rgba(220,38,38,0.2)] relative">
+            <button class="absolute top-6 right-6 text-zinc-400 hover:text-red-500 transition-colors close-modal-btn">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+            <div class="flex items-center gap-3 border-b border-white/10 pb-4 mb-6">
+                <span class="material-symbols-outlined text-red-500 text-3xl animate-pulse drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]">warning</span>
+                <div>
+                    <h3 class="font-heading text-xl font-bold text-red-500 uppercase tracking-wider drop-shadow-md">Emergency Protocol</h3>
+                </div>
+            </div>
+            
+            <form id="emergency-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">IMO Number / Vessel</label>
+                    <input required type="text" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-red-500 transition-colors" placeholder="e.g. IMO 9238472">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Duty Officer Contact</label>
+                    <input required type="tel" class="w-full bg-slate-800/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-red-500 transition-colors" placeholder="+65...">
+                </div>
+                <button type="submit" class="w-full bg-red-600 text-white font-heading font-bold py-4 rounded-lg uppercase tracking-wider hover:bg-red-700 transition-colors mt-6 shadow-[0_0_25px_rgba(220,38,38,0.6)] hover:shadow-[0_0_35px_rgba(220,38,38,0.8)]">
+                    Initiate Rapid Response
+                </button>
+            </form>
+            
+            <div id="emergency-success" class="hidden text-center py-8">
+                <span class="material-symbols-outlined text-red-500 text-6xl animate-pulse mb-4 drop-shadow-[0_0_20px_rgba(220,38,38,0.8)]">emergency_home</span>
+                <h4 class="font-heading text-xl font-bold text-red-500 uppercase tracking-wider mb-4 drop-shadow-md">Response Activated</h4>
+                <p class="text-zinc-300 text-sm mb-8">An emergency tech is dialing <span id="emergency-phone-display" class="font-mono text-ocean font-bold drop-shadow-[0_0_5px_rgba(232,101,26,0.8)]"></span> immediately.</p>
+                <button class="close-modal-btn glass-card glass-hover text-white px-8 py-3 rounded-lg font-heading font-bold uppercase tracking-wider transition-colors">Stand By</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="app.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>
